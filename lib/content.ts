@@ -135,7 +135,7 @@ export const overview = {
       ],
     },
     {
-      kicker: "保管のしかた",
+      kicker: "追加オプション",
       title: "復元用ファイルを記録媒体へ保存し、金庫で隔離",
       variant: "offline" as const,
       paragraphs: [
