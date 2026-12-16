@@ -20,9 +20,9 @@ export function Contact() {
         <Reveal>
           <p className="kicker">{contact.kicker}</p>
           <h2>
-            まずは、止められない
+            {contact.titleLines[0]}
             <br />
-            業務のデータベースから。
+            {contact.titleLines[1]}
           </h2>
           <p className="section-intro">{contact.intro}</p>
         </Reveal>

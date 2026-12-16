@@ -1,7 +1,8 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Risk } from "@/components/Risk";
+import { Cases } from "@/components/Cases";
 import { Overview } from "@/components/Overview";
-import { Mechanism } from "@/components/Mechanism";
 import { Environment } from "@/components/Environment";
 import { Faq } from "@/components/Faq";
 import { Contact } from "@/components/Contact";
@@ -17,8 +18,9 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <Risk />
+        <Cases />
         <Overview />
-        <Mechanism />
         <Environment />
         <Faq />
         <Contact />

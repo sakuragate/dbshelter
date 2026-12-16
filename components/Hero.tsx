@@ -84,9 +84,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          重要なデータベースを、本番環境とは管理権限を分けた環境で
-          <span className="keep">バックアップ。</span>
-          サイバー攻撃後の復旧に備えます。
+          {hero.lead}
         </motion.p>
         <motion.a
           className="button fill"
@@ -118,7 +116,7 @@ export function Hero() {
           style={reduce ? undefined : { x: imageX, y: imageY }}
         >
           <Image
-            src="/hero.webp"
+            src="/top_img.png"
             alt={hero.imageAlt}
             width={1254}
             height={1254}
