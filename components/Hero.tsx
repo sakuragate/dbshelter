@@ -28,19 +28,6 @@ export function Hero() {
           />
         </motion.div>
         <div className="hero-scrim" aria-hidden="true" />
-        <motion.div
-          className="hero-badge"
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.35, ease }}
-        >
-          <Image
-            src="/fukidasi.png"
-            alt={hero.badgeAlt}
-            width={736}
-            height={640}
-          />
-        </motion.div>
       </div>
       <div className="hero-copy">
         <h1 id="hero-title">
