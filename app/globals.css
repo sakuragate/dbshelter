@@ -316,15 +316,26 @@ nav a:hover,
   z-index: 2;
   top: 50%;
   right: max(20px, calc((100vw - 1380px) / 2));
-  width: min(480px, 40vw);
+  width: min(336px, 28vw);
   transform: translateY(-50%);
   pointer-events: none;
-  filter: drop-shadow(0 18px 28px #0913238c);
 }
 
 .hero-badge img {
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 14px 22px #0913238c);
+  animation: badge-float 3.6s ease-in-out infinite;
+}
+
+@keyframes badge-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 .hero-note {
@@ -362,7 +373,7 @@ nav a:hover,
 }
 
 .hero-copy p {
-  max-width: min(34rem, calc(100vw - min(480px, 40vw) - 7.5rem));
+  max-width: min(34rem, calc(100vw - min(336px, 28vw) - 7.5rem));
   margin: 25px 0 34px;
   color: #e5edf8;
   font-size: clamp(1rem, 1.2vw, 1.12rem);
@@ -1092,7 +1103,7 @@ footer {
   }
 
   .hero-badge {
-    width: min(150px, 42%);
+    width: min(105px, 29%);
     right: 10px;
     top: 52%;
   }
