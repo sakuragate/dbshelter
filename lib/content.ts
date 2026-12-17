@@ -21,7 +21,6 @@ export const hero = {
   cta: "導入について相談する",
   imageAlt:
     "データセンターのサーバールーム。ラックに並んだサーバと、奥へ続く配線済みの通路",
-  photoLabel: "データセンターのサーバールーム",
 };
 
 export const risk = {

@@ -54,25 +54,27 @@ export function Hero() {
           {hero.lead}
         </motion.p>
         <motion.a
-          className="button fill"
+          className="hero-cta"
           href="#contact"
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.7, ease }}
-          whileHover={reduce ? undefined : { scale: 1.03 }}
+          whileHover={reduce ? undefined : { scale: 1.03, y: -2 }}
           whileTap={reduce ? undefined : { scale: 0.98 }}
         >
           {hero.cta}
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path
+              d="M3.5 9h11M10 4.5 14.5 9 10 13.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </motion.a>
       </div>
-      <motion.p
-        className="hero-note"
-        initial={reduce ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.85, ease }}
-      >
-        {hero.photoLabel}
-      </motion.p>
     </section>
   );
 }
