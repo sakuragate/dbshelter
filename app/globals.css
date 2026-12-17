@@ -311,64 +311,20 @@ nav a:hover,
     max(48px, calc((100vw - 1380px) / 2));
 }
 
-.hero-callout {
+.hero-badge {
   position: absolute;
   z-index: 2;
-  top: clamp(28px, 16%, 84px);
-  right: max(32px, calc((100vw - 1380px) / 2));
-  margin: 0;
-  padding: 13px 20px 14px;
-  color: white;
-  background: #091323;
-  border: 1.5px solid var(--ice);
-  border-radius: 8px;
-  font-size: clamp(1.05rem, 1.55vw, 1.48rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.3;
-  white-space: nowrap;
-  box-shadow: 0 16px 36px #09132380;
-  animation: callout-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
-}
-
-@keyframes callout-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-callout strong {
-  color: var(--ice);
-  font-weight: 800;
-}
-
-.hero-callout::before,
-.hero-callout::after {
-  content: "";
-  position: absolute;
   top: 50%;
-  width: 0;
-  height: 0;
-  border-style: solid;
+  right: max(20px, calc((100vw - 1380px) / 2));
+  width: min(480px, 40vw);
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 18px 28px #0913238c);
 }
 
-.hero-callout::before {
-  left: -12px;
-  transform: translateY(-50%);
-  border-width: 9px 12px 9px 0;
-  border-color: transparent var(--ice) transparent transparent;
-}
-
-.hero-callout::after {
-  left: -8px;
-  transform: translateY(-50%);
-  border-width: 7px 9px 7px 0;
-  border-color: transparent #091323 transparent transparent;
+.hero-badge img {
+  width: 100%;
+  height: auto;
 }
 
 .hero-note {
@@ -406,7 +362,7 @@ nav a:hover,
 }
 
 .hero-copy p {
-  max-width: 34rem;
+  max-width: min(34rem, calc(100vw - min(480px, 40vw) - 7.5rem));
   margin: 25px 0 34px;
   color: #e5edf8;
   font-size: clamp(1rem, 1.2vw, 1.12rem);
@@ -1135,18 +1091,16 @@ footer {
     padding: 0 22px 48px;
   }
 
-  .hero-callout {
-    top: auto;
-    right: 12px;
-    bottom: 52px;
-    padding: 8px 12px 9px;
-    font-size: 0.92rem;
-    box-shadow: 0 8px 18px #09132373;
+  .hero-badge {
+    width: min(150px, 42%);
+    right: 10px;
+    top: 52%;
   }
 
   .hero-note {
     top: 14px;
-    right: 14px;
+    right: auto;
+    left: 12px;
     bottom: auto;
   }
 
@@ -1155,6 +1109,7 @@ footer {
   }
 
   .hero-copy p {
+    max-width: none;
     margin: 21px 0 23px;
   }
 

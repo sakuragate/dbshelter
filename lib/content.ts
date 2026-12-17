@@ -22,8 +22,7 @@ export const hero = {
   imageAlt:
     "データセンターのサーバールーム。ラックに並んだサーバと、奥へ続く配線済みの通路",
   photoLabel: "データセンターのサーバールーム",
-  calloutBefore: "データ",
-  calloutEmphasis: "を物理的に隔離",
+  badgeAlt: "データを物理的に隔離",
 };
 
 export const risk = {
