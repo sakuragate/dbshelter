@@ -1,67 +1,38 @@
 "use client";
 
 import Image from "next/image";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { hero } from "@/lib/content";
 
-function useFinePointer() {
-  const fine = useRef(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const sync = () => {
-      fine.current = media.matches;
-    };
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-
-  return fine;
-}
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const reduce = useReducedMotion();
-  const finePointer = useFinePointer();
-  const artRef = useRef<HTMLElement>(null);
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const x = useSpring(rawX, { stiffness: 70, damping: 18, mass: 0.4 });
-  const y = useSpring(rawY, { stiffness: 70, damping: 18, mass: 0.4 });
-
-  const imageX = useTransform(x, (value) => value * 8);
-  const imageY = useTransform(y, (value) => value * 6);
-  const lightX = useTransform(x, (value) => value * 18);
-  const lightY = useTransform(y, (value) => value * 14);
-  const rotateY = useTransform(x, (value) => value * 3.2);
-  const rotateX = useTransform(y, (value) => value * -2.4);
-  const artTransform = useMotionTemplate`perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-  function handlePointerMove(event: PointerEvent<HTMLElement>) {
-    if (reduce || !finePointer.current || !artRef.current) return;
-    const rect = artRef.current.getBoundingClientRect();
-    const nextX = (event.clientX - rect.left) / rect.width - 0.5;
-    const nextY = (event.clientY - rect.top) / rect.height - 0.5;
-    rawX.set(Math.max(-0.5, Math.min(0.5, nextX)));
-    rawY.set(Math.max(-0.5, Math.min(0.5, nextY)));
-  }
-
-  function handlePointerLeave() {
-    rawX.set(0);
-    rawY.set(0);
-  }
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="hero-photo">
+        <motion.div
+          className="hero-photo-frame"
+          initial={reduce ? false : { scale: 1.04 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.5, ease }}
+        >
+          <Image
+            src="/957155248_1507080024714151_7776255415080588080_n.jpg"
+            alt={hero.imageAlt}
+            fill
+            preload
+            sizes="100vw"
+            className="hero-image"
+          />
+        </motion.div>
+        <div className="hero-scrim" aria-hidden="true" />
+        <p className="hero-callout">
+          {hero.calloutBefore}
+          <strong>{hero.calloutEmphasis}</strong>
+        </p>
+      </div>
       <div className="hero-copy">
         <h1 id="hero-title">
           {hero.lines.map((line, index) => (
@@ -72,7 +43,7 @@ export function Hero() {
               transition={{
                 duration: 0.75,
                 delay: 0.15 + index * 0.12,
-                ease: [0.22, 1, 0.36, 1],
+                ease,
               }}
             >
               {index === hero.highlightIndex ? <strong>{line}</strong> : line}
@@ -82,7 +53,7 @@ export function Hero() {
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, delay: 0.55, ease }}
         >
           {hero.lead}
         </motion.p>
@@ -91,50 +62,21 @@ export function Hero() {
           href="#contact"
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, delay: 0.7, ease }}
           whileHover={reduce ? undefined : { scale: 1.03 }}
           whileTap={reduce ? undefined : { scale: 0.98 }}
         >
           {hero.cta}
         </motion.a>
       </div>
-      <motion.figure
-        ref={artRef}
-        className="hero-art"
+      <motion.p
+        className="hero-note"
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        style={reduce ? undefined : { transform: artTransform }}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
+        transition={{ duration: 0.8, delay: 0.85, ease }}
       >
-        <motion.div
-          className="hero-image-wrap"
-          initial={reduce ? false : { scale: 1.06 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          style={reduce ? undefined : { x: imageX, y: imageY }}
-        >
-          <Image
-            src="/top_img.png"
-            alt={hero.imageAlt}
-            width={1254}
-            height={1254}
-            priority
-            className="hero-image"
-          />
-        </motion.div>
-        {!reduce && (
-          <motion.div
-            className="hero-light"
-            aria-hidden="true"
-            style={{ x: lightX, y: lightY }}
-          >
-            <span className="hero-glow hero-glow--ambient" />
-            <span className="hero-glow hero-glow--core" />
-          </motion.div>
-        )}
-      </motion.figure>
+        {hero.photoLabel}
+      </motion.p>
     </section>
   );
 }
